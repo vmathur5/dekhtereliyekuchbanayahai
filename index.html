@@ -3,17 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>No More Guessing ✨</title>
+    <title>Playful Plot Twist ✨</title>
 
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Google Fonts: Playfair Display, Dancing Script, Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Tailwind Config for Custom Palette & Fonts -->
     <script>
         tailwind.config = {
             theme: {
@@ -39,11 +36,9 @@
     </script>
 
     <style>
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
         body {
-            background: radial-gradient(circle at top center, #FFFDF9 0%, #FAF3E8 45%, #F6EAE6 100%);
+            background: radial-gradient(circle at 15% 0%, #FFFDF9 0%, #FAF3E8 45%, #F6EAE6 100%);
             color: #1E1B24;
             overflow-x: hidden;
             min-height: 100vh;
@@ -62,211 +57,105 @@
             inset: 0;
             width: 100%;
             height: 100%;
-            z-index: 50;
+            z-index: 60;
             pointer-events: none;
         }
 
-        /* 1. Interactive Envelope */
-        .envelope-wrapper {
-            perspective: 1200px;
-            cursor: pointer;
-            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .envelope-wrapper:hover {
-            transform: translateY(-6px) scale(1.02);
+        .bento-card {
+            background: rgba(255, 253, 249, 0.84);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            box-shadow: 0 16px 40px -16px rgba(181, 141, 37, 0.16), 0 4px 14px rgba(30, 27, 36, 0.04);
         }
 
+        @keyframes shakeGate {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(6px); }
+        }
+        .shake-gate { animation: shakeGate 0.36s ease; }
+
+        .envelope-wrapper { perspective: 1200px; cursor: pointer; transition: transform 0.35s ease; }
+        .envelope-wrapper:hover { transform: translateY(-6px) scale(1.02); }
         .envelope {
             position: relative;
             width: 310px;
-            height: 210px;
+            height: 205px;
             background: linear-gradient(145deg, #FBF6EC, #F0E1C6);
-            border-radius: 12px;
-            box-shadow: 0 24px 50px -12px rgba(181, 141, 37, 0.28), 0 8px 20px rgba(30, 27, 36, 0.08);
+            border-radius: 18px;
+            box-shadow: 0 24px 50px -12px rgba(181, 141, 37, 0.28);
             border: 1px solid rgba(212, 175, 55, 0.35);
         }
-        @media (min-width: 640px) {
-            .envelope {
-                width: 360px;
-                height: 240px;
-            }
-        }
-
-        .envelope-back {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, #E8D5B5 0%, #F5E9D3 100%);
-            border-radius: 12px;
-            z-index: 1;
-        }
-
+        @media (min-width: 640px) { .envelope { width: 356px; height: 232px; } }
+        .envelope-back { position: absolute; inset: 0; background: linear-gradient(180deg, #E8D5B5, #F5E9D3); border-radius: 18px; z-index: 1; }
         .envelope-letter {
-            position: absolute;
-            left: 50%;
-            bottom: 12px;
-            transform: translateX(-50%);
-            width: 88%;
-            height: 85%;
-            background: #FFFDF9;
-            border-radius: 10px;
-            border: 1px solid rgba(212, 175, 55, 0.25);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-            z-index: 2;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+            position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
+            width: 88%; height: 84%; background: #FFFDF9; border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.25); z-index: 2;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
         }
-
-        .envelope-pocket {
-            position: absolute;
-            inset: 0;
-            z-index: 3;
-            border-radius: 12px;
-            overflow: hidden;
-            pointer-events: none;
-        }
+        .envelope-pocket { position: absolute; inset: 0; z-index: 3; border-radius: 18px; overflow: hidden; pointer-events: none; }
         .envelope-pocket::before {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            content: ''; position: absolute; inset: 0;
             background: linear-gradient(135deg, #F7ECD8 50%, transparent 50%);
             clip-path: polygon(0 0, 50% 52%, 0 100%);
         }
         .envelope-pocket::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            right: 0;
-            width: 100%;
-            height: 100%;
+            content: ''; position: absolute; inset: 0;
             background: linear-gradient(225deg, #F3E4C9 50%, transparent 50%);
             clip-path: polygon(100% 0, 50% 52%, 100% 100%);
         }
         .envelope-bottom-flap {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 62%;
+            position: absolute; bottom: 0; left: 0; width: 100%; height: 62%;
             background: linear-gradient(180deg, #FBF4E6 0%, #EFE0C4 100%);
-            clip-path: polygon(0 100%, 50% 18%, 100% 100%);
-            z-index: 4;
-            border-radius: 0 0 12px 12px;
-            filter: drop-shadow(0 -2px 4px rgba(181, 141, 37, 0.12));
+            clip-path: polygon(0 100%, 50% 18%, 100% 100%); z-index: 4; border-radius: 0 0 18px 18px;
         }
-
         .envelope-flap {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 58%;
+            position: absolute; top: 0; left: 0; width: 100%; height: 58%;
             background: linear-gradient(180deg, #F9EEDB 0%, #EAD6B3 100%);
             clip-path: polygon(0 0, 100% 0, 50% 100%);
             transform-origin: top center;
-            transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s step-end;
-            z-index: 5;
-            border-radius: 12px 12px 0 0;
-            filter: drop-shadow(0 4px 6px rgba(30, 27, 36, 0.08));
+            transition: transform 0.72s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s step-end;
+            z-index: 5; border-radius: 18px 18px 0 0;
         }
-
         .wax-seal {
-            position: absolute;
-            top: 52%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 58px;
-            height: 58px;
-            border-radius: 50%;
+            position: absolute; top: 52%; left: 50%; transform: translate(-50%, -50%);
+            width: 56px; height: 56px; border-radius: 999px;
             background: radial-gradient(circle at 32% 32%, #F6DF8D 0%, #D4AF37 45%, #9E7818 100%);
-            box-shadow: 0 0 22px rgba(212, 175, 55, 0.65), inset 0 2px 5px rgba(255, 255, 255, 0.6), inset 0 -3px 6px rgba(107, 78, 12, 0.5);
-            z-index: 6;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 2px solid rgba(255, 245, 210, 0.55);
-            transition: transform 0.5s ease, opacity 0.4s ease;
-            animation: sealPulse 2.6s ease-in-out infinite;
+            box-shadow: 0 0 24px rgba(212, 175, 55, 0.7);
+            z-index: 6; display: flex; align-items: center; justify-content: center;
+            border: 2px solid rgba(255, 245, 210, 0.6);
+            transition: transform 0.45s ease, opacity 0.35s ease;
         }
-        @keyframes sealPulse {
-            0%, 100% { box-shadow: 0 0 18px rgba(212, 175, 55, 0.55), inset 0 2px 5px rgba(255, 255, 255, 0.6); }
-            50% { box-shadow: 0 0 32px rgba(212, 175, 55, 0.9), inset 0 2px 5px rgba(255, 255, 255, 0.75); }
-        }
+        .envelope-open .envelope-flap { transform: rotateX(180deg); z-index: 1; }
+        .envelope-open .wax-seal { opacity: 0; transform: translate(-50%, -50%) scale(1.3); }
+        .envelope-open .envelope-letter { transform: translate(-50%, -72%); z-index: 4; }
 
-        .envelope-open .envelope-flap {
-            transform: rotateX(180deg);
-            z-index: 1;
-        }
-        .envelope-open .wax-seal {
-            opacity: 0;
-            transform: translate(-50%, -50%) scale(1.3);
-        }
-        .envelope-open .envelope-letter {
-            transform: translate(-50%, -72%);
-            z-index: 4;
-        }
+        .photo-tilt-wrap { perspective: 1000px; }
+        .photo-tilt-card { transition: transform 0.22s ease-out; transform-style: preserve-3d; }
 
-        /* 2. Photo Arch & Tilt */
-        .photo-tilt-container {
-            perspective: 1000px;
+        #catch-arena {
+            position: relative;
+            height: 220px;
+            border-radius: 22px;
+            background: linear-gradient(160deg, rgba(255, 253, 249, 0.9), rgba(246, 226, 226, 0.55));
+            border: 1px dashed rgba(181, 141, 37, 0.45);
+            overflow: hidden;
         }
-        .photo-frame {
-            transition: transform 0.25s ease-out, box-shadow 0.35s ease;
-            transform-style: preserve-3d;
-            box-shadow: 0 20px 50px -12px rgba(212, 175, 55, 0.28), 0 10px 25px -5px rgba(30, 27, 36, 0.08);
+        .heart-target {
+            position: absolute;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.15s ease;
+            filter: drop-shadow(0 6px 12px rgba(181, 141, 37, 0.28));
         }
-        .photo-frame:hover {
-            box-shadow: 0 28px 60px -12px rgba(212, 175, 55, 0.42), 0 14px 30px -6px rgba(30, 27, 36, 0.1);
-        }
-        .photo-arch {
-            border-radius: 180px 180px 24px 24px;
-        }
+        .heart-target:hover { transform: scale(1.22); }
 
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-8px); }
-        }
-        .animate-float {
-            animation: floatSlow 5.5s ease-in-out infinite;
-        }
-
-        /* 3. Reveal & Checkmarks */
-        .reveal-item {
-            opacity: 0;
-            transform: translateY(22px);
-            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .reveal-item.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .check-path {
-            stroke-dasharray: 40;
-            stroke-dashoffset: 40;
-            transition: stroke-dashoffset 0.7s cubic-bezier(0.65, 0, 0.45, 1);
-        }
-        .is-visible .check-path {
-            stroke-dashoffset: 0;
-        }
-
-        .paper-card {
-            background: rgba(255, 253, 249, 0.86);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(212, 175, 55, 0.24);
-            box-shadow: 0 18px 45px -15px rgba(181, 141, 37, 0.14), 0 4px 16px rgba(30, 27, 36, 0.04);
-        }
-
-        #maybe-btn {
-            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
-        }
+        #maybe-btn { transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1); }
     </style>
 </head>
 <body class="font-sans antialiased selection:bg-champagne selection:text-midnight">
@@ -274,199 +163,258 @@
     <canvas id="bokeh-canvas"></canvas>
     <canvas id="fx-canvas"></canvas>
 
-    <!-- SCREEN 1: ENVELOPE -->
-    <section id="envelope-screen" class="relative z-20 min-h-screen flex flex-col items-center justify-center px-6 py-12 transition-all duration-700">
-        <div class="text-center mb-10 animate-float">
-            <span class="inline-block px-4 py-1.5 rounded-full bg-white/75 border border-gold/30 text-goldDark text-xs font-semibold tracking-widest uppercase mb-4 shadow-sm">
-                Not Subtle At All 💌
+    <!-- SCREEN 0: PASSWORD GATE -->
+    <section id="lock-screen" class="relative z-30 min-h-screen flex flex-col items-center justify-center px-6 py-12 transition-all duration-700">
+        <div id="lock-card" class="bento-card w-full max-w-md rounded-[32px] p-7 sm:p-9 text-center">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-gold/30 text-goldDark text-xs font-semibold tracking-widest uppercase mb-4 shadow-sm">
+                <span>Private Vault</span>
+                <span>🔐</span>
             </span>
-            <h1 class="font-serif text-3xl sm:text-5xl font-semibold text-midnight tracking-tight">
-                Okay, I'm Done Pretending.
+            <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-midnight mb-6">
+                Enter The Passcode
             </h1>
+
+            <form id="lock-form" class="space-y-4">
+                <input
+                    id="passcode-input"
+                    type="password"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    aria-label="Enter passcode"
+                    class="w-full text-center tracking-widest text-lg font-semibold px-4 py-3.5 rounded-2xl bg-white/95 border border-gold/40 text-midnight focus:outline-none focus:ring-2 focus:ring-gold/50"
+                />
+                <button
+                    type="submit"
+                    class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-gold to-goldDark text-white font-semibold text-base shadow-lg shadow-gold/25 hover:brightness-105 active:scale-[0.99] transition cursor-pointer"
+                >
+                    Unlock Envelope ✨
+                </button>
+            </form>
+
+            <p id="lock-error" class="text-xs font-medium text-rose-700 mt-3 min-h-[18px]"></p>
+        </div>
+    </section>
+
+    <!-- SCREEN 1: ENVELOPE ENTRY -->
+    <section id="envelope-screen" class="relative z-20 hidden opacity-0 min-h-screen flex-col items-center justify-center px-6 py-12 transition-all duration-700">
+        <div class="text-center mb-9">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-gold/30 text-goldDark text-xs font-semibold tracking-widest uppercase mb-4 shadow-sm">
+                <span>Unlocked</span>
+                <span>•</span>
+                <span>For Riddhi</span>
+            </span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-midnight">
+                Zero Chill. Full Play Mode.
+            </h2>
             <p class="text-charcoal/75 text-sm sm:text-base mt-2.5">
-                Open this and act surprised (even though you already know)
+                Break the seal to unlock the letter, 3 mini-games &amp; one very obvious question
             </p>
         </div>
 
         <div id="envelope-trigger" class="envelope-wrapper select-none" role="button" tabindex="0" aria-label="Open proposal envelope">
             <div id="envelope-box" class="envelope">
                 <div class="envelope-back"></div>
-
                 <div class="envelope-letter">
-                    <span class="font-script text-2xl sm:text-3xl text-goldDark">Be Mine, Riddhi?</span>
+                    <span class="font-script text-2xl sm:text-3xl text-goldDark">Ready To Play?</span>
                     <div class="w-12 h-0.5 bg-gold/40 rounded-full my-2"></div>
-                    <p class="text-[11px] sm:text-xs text-charcoal/70 text-center">
-                        Zero hints left. Tap to read ✨
-                    </p>
+                    <p class="text-[11px] sm:text-xs text-charcoal/70">Tap to open ✨</p>
                 </div>
-
                 <div class="envelope-pocket"></div>
                 <div class="envelope-bottom-flap"></div>
                 <div class="envelope-flap"></div>
-
                 <div class="wax-seal">
-                    <svg class="w-6 h-6 text-cream drop-shadow-sm" viewBox="0 0 24 24" fill="currentColor">
+                    <svg class="w-6 h-6 text-cream" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
                     </svg>
                 </div>
             </div>
         </div>
 
-        <button id="tap-prompt-btn" class="mt-10 group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/80 hover:bg-white border border-gold/30 text-charcoal text-sm font-medium shadow-sm transition-all duration-300 hover:shadow-md">
-            <span>Tap to break the seal</span>
-            <span class="inline-block transition-transform duration-300 group-hover:translate-x-1">✨</span>
+        <button id="tap-prompt-btn" class="mt-9 px-6 py-2.5 rounded-full bg-white/85 hover:bg-white border border-gold/35 text-sm font-medium text-midnight shadow-sm transition hover:shadow-md">
+            Open Envelope ✨
         </button>
     </section>
 
-    <!-- SCREEN 2: MAIN PROPOSAL EXPERIENCE -->
-    <main id="main-content" class="relative z-10 hidden opacity-0 transition-opacity duration-1000 max-w-3xl mx-auto px-5 sm:px-8 py-12 sm:py-20">
+    <!-- SCREEN 2: MAIN EXPERIENCE -->
+    <main id="main-content" class="relative z-10 hidden opacity-0 transition-opacity duration-700 max-w-5xl mx-auto px-4 sm:px-7 pt-6 pb-20">
 
-        <!-- 1. Photo Spotlight -->
-        <header class="text-center mb-14 sm:mb-16">
-            <div class="reveal-item inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-gold/30 text-goldDark text-xs font-semibold tracking-widest uppercase mb-6 shadow-sm">
-                <span>Exhibit A</span>
-                <span>•</span>
-                <span>My Favorite View</span>
+        <!-- Sticky Editorial Pill Nav -->
+        <nav class="sticky top-4 z-30 mb-8 flex items-center justify-between gap-2 px-4 py-2.5 rounded-full bento-card">
+            <span class="font-script text-xl sm:text-2xl text-goldDark px-1">Riddhi Edition</span>
+            <div class="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium flex-wrap justify-end">
+                <a href="#letter-zone" class="px-3 py-1.5 rounded-full hover:bg-champagne/60 text-charcoal transition">Letter</a>
+                <a href="#arcade-zone" class="px-3 py-1.5 rounded-full hover:bg-champagne/60 text-charcoal transition">Mini Games</a>
+                <button
+                    id="chime-toggle-btn"
+                    type="button"
+                    aria-pressed="false"
+                    class="px-3 py-1.5 rounded-full bg-white/85 hover:bg-champagne/60 border border-gold/35 text-midnight font-semibold transition cursor-pointer inline-flex items-center gap-1.5"
+                >
+                    <span id="chime-icon">🔇</span>
+                    <span id="chime-label">Chime: Off</span>
+                </button>
+                <a href="#final-zone" class="px-3 py-1.5 rounded-full bg-gold text-white font-semibold shadow-sm hover:bg-goldDark transition">The Question</a>
+            </div>
+        </nav>
+
+        <!-- Hero Bento Grid -->
+        <section id="letter-zone" class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-6">
+            <div class="lg:col-span-5 bento-card rounded-[28px] p-5 flex flex-col items-center justify-between">
+                <div class="w-full flex items-center justify-between text-xs font-semibold text-goldDark uppercase tracking-wider mb-3">
+                    <span>Exhibit A</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-blush text-midnight">10/10</span>
+                </div>
+
+                <div class="photo-tilt-wrap w-full max-w-[290px]">
+                    <div id="photo-card" class="photo-tilt-card bg-white p-3 pb-4 rounded-[24px] border border-gold/25 shadow-md">
+                        <div class="overflow-hidden rounded-[20px] aspect-[4/5] bg-blush/40">
+                            <img
+                                src="947723066_17943799275393011_225826739135693632_n.jpg"
+                                alt="Riddhi looking gorgeous"
+                                class="w-full h-full object-cover object-top"
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x750/F6E2E2/1E1B24?text=Main+Character+Energy';"
+                            >
+                        </div>
+                        <p class="font-serif italic text-center text-sm text-charcoal mt-3">
+                            "Evidence that I never stood a chance ✨"
+                        </p>
+                    </div>
+                </div>
+
+                <div class="w-full mt-4 pt-3 border-t border-gold/20 flex items-center justify-between gap-2">
+                    <span class="text-xs text-charcoal/70">Current label:</span>
+                    <button id="title-cycle-btn" class="px-3.5 py-1.5 rounded-full bg-champagne/70 hover:bg-champagne border border-gold/35 text-xs font-semibold text-midnight transition cursor-pointer">
+                        <span id="title-label">Main Character 👑</span> ↻
+                    </button>
+                </div>
             </div>
 
-            <div class="reveal-item photo-tilt-container flex justify-center mb-7">
-                <div id="photo-card" class="photo-frame bg-white p-3.5 sm:p-4 pb-6 sm:pb-7 rounded-[28px] max-w-[300px] sm:max-w-[340px] w-full border border-gold/25 relative">
-                    <span class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-cream border border-gold/40 shadow-md flex items-center justify-center text-base">👑</span>
-                    <span class="absolute -bottom-3 -left-3 w-9 h-9 rounded-full bg-blush border border-roseSoft/50 shadow-md flex items-center justify-center text-base">💛</span>
-
-                    <div class="photo-arch overflow-hidden bg-blush/40 aspect-[4/5] w-full relative ring-1 ring-gold/20">
-                        <img
-                            src="947723066_17943799275393011_225826739135693632_n.jpg"
-                            alt="Riddhi looking effortlessly gorgeous"
-                            class="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
-                            onerror="this.onerror=null; this.src='https://placehold.co/600x750/F6E2E2/1E1B24?text=Main+Character+Energy';"
-                        >
-                        <div class="absolute inset-0 bg-gradient-to-t from-midnight/15 via-transparent to-champagne/10 pointer-events-none"></div>
-                    </div>
-
-                    <p class="font-serif italic text-charcoal text-sm sm:text-base mt-5 px-2 leading-snug">
-                        "Honestly, you made the decision for both of us ✨"
+            <article class="lg:col-span-7 bento-card rounded-[28px] p-6 sm:p-9 flex flex-col justify-between">
+                <div class="space-y-4 text-charcoal/90 text-[15px] sm:text-[16.5px] leading-relaxed">
+                    <span class="inline-block px-3 py-1 rounded-full bg-blush/70 text-midnight text-xs font-semibold uppercase tracking-wider">
+                        Official Confession
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-midnight leading-tight">
+                        Okay, Yes—It's Obviously You.
+                    </h2>
+                    <p>
+                        I tried keeping things casual for about five minutes, and then you existed and ruined my entire composure. <strong class="text-midnight">I really, genuinely like you.</strong>
+                    </p>
+                    <p>
+                        Every chat turns into a highlight reel, every tease is half-flirt, and at this point even the algorithm knows we're supposed to be together.
+                    </p>
+                    <p>
+                        Play the three mini-games below to warm up—or jump straight to the final boss and give me my answer.
                     </p>
                 </div>
-            </div>
 
-            <h1 class="reveal-item font-serif text-3xl sm:text-5xl font-semibold text-midnight leading-tight">
-                Yeah, It's You. Obviously.
-            </h1>
-            <p class="reveal-item font-script text-2xl sm:text-3xl text-goldDark mt-2">
-                And I'm not even trying to play it cool anymore.
-            </p>
-        </header>
-
-        <!-- 2. Playful Letter -->
-        <article class="paper-card rounded-3xl p-6 sm:p-10 md:p-12 mb-10 sm:mb-12 relative overflow-hidden">
-            <div class="absolute -top-20 -right-20 w-56 h-56 bg-champagne/30 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="absolute -bottom-20 -left-20 w-56 h-56 bg-blush/40 rounded-full blur-3xl pointer-events-none"></div>
-
-            <div class="relative z-10 space-y-5 sm:space-y-6 text-charcoal/90 text-[15px] sm:text-[17px] leading-relaxed">
-                <p class="reveal-item font-serif text-xl sm:text-2xl text-midnight font-medium">
-                    Dear Riddhi,
-                </p>
-
-                <p class="reveal-item">
-                    Let's skip the "just checking in" act. Every time you pop up on my screen or in my head, my whole mood shifts—and I've officially run out of excuses to pretend I'm only here for casual banter. <strong class="text-midnight font-semibold">I like you. A lot.</strong>
-                </p>
-
-                <p class="reveal-item">
-                    You have this effortless main-character energy that makes everyone else look like background extras. Half the time I'm trying to tease you, and the other half I'm just thinking, <em>wow, she's actually unreal.</em>
-                </p>
-
-                <p class="reveal-item">
-                    So here is the most obvious thing you'll hear all week: <strong class="text-midnight font-semibold">stop keeping me in the "maybe" zone and be my girlfriend.</strong> I'll bring the chaos, the loyalty, the playlists, and way too many compliments.
-                </p>
-
-                <div class="reveal-item pt-3 border-t border-gold/20 flex items-center justify-between flex-wrap gap-3">
+                <div class="mt-6 pt-4 border-t border-gold/20 flex items-center justify-between">
                     <div>
-                        <p class="text-xs uppercase tracking-widest text-goldDark font-semibold">Zero hesitation,</p>
-                        <p class="font-script text-3xl text-midnight mt-1">Your Very Obvious Crush 💛</p>
+                        <p class="text-[11px] uppercase tracking-widest text-goldDark font-semibold">Signed by</p>
+                        <p class="font-script text-3xl text-midnight">Your Most Obvious Fan 💛</p>
                     </div>
-                    <span class="text-2xl">🥂</span>
+                    <span class="text-2xl">✨</span>
                 </div>
-            </div>
-        </article>
+            </article>
+        </section>
 
-        <!-- 3. Playful Perks Checklist -->
-        <section class="reveal-item paper-card rounded-3xl p-6 sm:p-9 mb-12 sm:mb-14">
-            <div class="flex items-center justify-between flex-wrap gap-3 mb-6">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-champagne/60 border border-gold/30 flex items-center justify-center text-lg shadow-sm">
-                        📜
-                    </div>
-                    <div>
-                        <h2 class="font-serif text-xl sm:text-2xl font-semibold text-midnight">
-                            Why Saying Yes Is Unbeatable
-                        </h2>
-                        <p class="text-xs sm:text-sm text-charcoal/70">Tap each one to claim your membership</p>
-                    </div>
+        <!-- MINI GAMES ARCADE -->
+        <section id="arcade-zone" class="mb-6">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-4 px-1">
+                <div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-midnight">Playful Mini-Games</h2>
+                    <p class="text-xs sm:text-sm text-charcoal/70">Three quick rounds before you make it official</p>
                 </div>
-                <span id="perk-counter" class="text-xs font-semibold px-3 py-1 rounded-full bg-blush/70 text-midnight border border-roseSoft/50">
-                    0 / 3 claimed
+                <span id="arcade-badge" class="px-3.5 py-1.5 rounded-full bg-white/85 border border-gold/30 text-xs font-semibold text-goldDark">
+                    0 / 3 Cleared
                 </span>
             </div>
 
-            <ul class="space-y-4" id="perks-list">
-                <li data-perk class="reveal-item cursor-pointer flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/75 border border-gold/20 hover:border-gold/50 transition-colors">
-                    <div class="perk-box w-6 h-6 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center shrink-0 mt-0.5 transition-colors">
-                        <svg class="w-4 h-4 text-goldDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                            <path class="check-path" d="M5 13l4 4L19 7" style="transition-delay: 0.15s;"></path>
-                        </svg>
-                    </div>
-                    <span class="text-sm sm:text-base text-charcoal font-medium">
-                        <strong>Unlimited Hype:</strong> Instant replies, loud compliments, and zero mixed signals.
-                    </span>
-                </li>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bento-card rounded-[26px] p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-goldDark">Round 01</span>
+                            <span id="meter-pct" class="text-sm font-bold text-midnight">24%</span>
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold text-midnight mb-1">Obviousness Meter</h3>
+                        <p class="text-xs text-charcoal/75 mb-4">Mash the button to push it past 100%.</p>
 
-                <li data-perk class="reveal-item cursor-pointer flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/75 border border-gold/20 hover:border-gold/50 transition-colors">
-                    <div class="perk-box w-6 h-6 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center shrink-0 mt-0.5 transition-colors">
-                        <svg class="w-4 h-4 text-goldDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                            <path class="check-path" d="M5 13l4 4L19 7" style="transition-delay: 0.35s;"></path>
-                        </svg>
+                        <div class="w-full h-3.5 rounded-full bg-blush/80 overflow-hidden border border-gold/25 mb-3">
+                            <div id="meter-bar" class="h-full w-[24%] rounded-full bg-gradient-to-r from-roseSoft via-champagne to-gold transition-all duration-150"></div>
+                        </div>
+                        <p id="meter-status" class="text-xs font-medium text-charcoal min-h-[32px]">
+                            Still in denial? Tap faster.
+                        </p>
                     </div>
-                    <span class="text-sm sm:text-base text-charcoal font-medium">
-                        <strong>Executive Veto Power:</strong> You win every petty argument automatically (terms apply).
-                    </span>
-                </li>
+                    <button id="meter-btn" class="mt-4 w-full py-2.5 rounded-2xl bg-midnight text-cream text-sm font-semibold hover:bg-charcoal active:scale-95 transition cursor-pointer">
+                        Boost Vibe ⚡
+                    </button>
+                </div>
 
-                <li data-perk class="reveal-item cursor-pointer flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/75 border border-gold/20 hover:border-gold/50 transition-colors">
-                    <div class="perk-box w-6 h-6 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center shrink-0 mt-0.5 transition-colors">
-                        <svg class="w-4 h-4 text-goldDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                            <path class="check-path" d="M5 13l4 4L19 7" style="transition-delay: 0.55s;"></path>
-                        </svg>
+                <div class="bento-card rounded-[26px] p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-goldDark">Round 02</span>
+                            <span id="catch-score" class="text-sm font-bold text-midnight">0 / 5 💛</span>
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold text-midnight mb-1">Catch 5 Hearts</h3>
+                        <p class="text-xs text-charcoal/75 mb-3">Tap the floating hearts before they vanish.</p>
+
+                        <div id="catch-arena" class="flex items-center justify-center">
+                            <span id="catch-placeholder" class="text-xs font-medium text-charcoal/65 px-4 text-center">
+                                Hit Start to spawn hearts ✨
+                            </span>
+                        </div>
                     </div>
-                    <span class="text-sm sm:text-base text-charcoal font-medium">
-                        <strong>Lifetime Snack Sponsor:</strong> Whatever you're craving, consider it already ordered.
-                    </span>
-                </li>
-            </ul>
+                    <button id="catch-start-btn" class="mt-4 w-full py-2.5 rounded-2xl bg-champagne hover:bg-gold/30 border border-gold/40 text-midnight text-sm font-semibold active:scale-95 transition cursor-pointer">
+                        Start Sprint 💛
+                    </button>
+                </div>
+
+                <div class="bento-card rounded-[26px] p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-goldDark">Round 03</span>
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-blush text-midnight">Chaos</span>
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold text-midnight mb-1">Truth / Tease Spin</h3>
+                        <p class="text-xs text-charcoal/75 mb-4">Roll a playful verdict for Riddhi.</p>
+
+                        <div class="rounded-2xl bg-white/80 border border-gold/25 p-4 min-h-[138px] flex items-center justify-center text-center">
+                            <p id="spin-output" class="font-serif italic text-sm sm:text-base text-midnight">
+                                "Spin once and accept your fate 🎲"
+                            </p>
+                        </div>
+                    </div>
+                    <button id="spin-btn" class="mt-4 w-full py-2.5 rounded-2xl bg-blush hover:bg-roseSoft/50 border border-roseSoft text-midnight text-sm font-semibold active:scale-95 transition cursor-pointer">
+                        Spin Verdict 🎲
+                    </button>
+                </div>
+            </div>
         </section>
 
-        <!-- 4. Interactive Proposal Section -->
-        <section id="proposal-section" class="reveal-item paper-card rounded-3xl p-7 sm:p-10 text-center relative overflow-hidden">
+        <!-- FINAL QUESTION ZONE -->
+        <section id="final-zone" class="bento-card rounded-[32px] p-7 sm:p-11 text-center relative overflow-hidden">
             <div id="question-state">
-                <span class="inline-block text-3xl mb-3">😏</span>
-                <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-midnight mb-2">
-                    So... are we official yet?
+                <span class="inline-block text-4xl mb-3">😏</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-midnight mb-2">
+                    So... are we officially a thing?
                 </h2>
-                <p id="teasing-message" class="text-sm sm:text-base text-goldDark font-medium min-h-[24px] mb-7 transition-all duration-300">
-                    Don't even try to click the other one.
+                <p id="teasing-message" class="text-sm sm:text-base text-goldDark font-medium min-h-[24px] mb-7">
+                    The "No / Later" button has zero loyalty.
                 </p>
 
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 relative min-h-[120px] sm:min-h-[76px]">
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 relative min-h-[120px] sm:min-h-[80px]">
                     <button
                         id="yes-btn"
-                        class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-gold to-goldDark text-white font-semibold text-base shadow-lg shadow-gold/30 hover:shadow-xl hover:shadow-gold/40 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer z-10"
+                        class="w-full sm:w-auto px-9 py-3.5 rounded-full bg-gradient-to-r from-gold to-goldDark text-white font-semibold text-base shadow-lg shadow-gold/30 hover:shadow-xl hover:scale-105 active:scale-95 transition cursor-pointer z-10"
                     >
                         Yes, obviously 💛
                     </button>
-
                     <button
                         id="maybe-btn"
-                        class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white border border-charcoal/15 text-charcoal font-medium text-base shadow-sm hover:bg-blush/40 cursor-pointer relative z-10"
+                        class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white border border-charcoal/15 text-charcoal font-medium text-base shadow-sm cursor-pointer z-10"
                     >
                         No / Later 🙄
                     </button>
@@ -474,304 +422,426 @@
             </div>
 
             <div id="unlocked-state" class="hidden opacity-0 transition-all duration-700 py-4">
-                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-champagne/70 border border-gold/40 text-3xl mb-4 shadow-md animate-bounce">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-champagne/80 border border-gold/40 text-3xl mb-4 shadow-md animate-bounce">
                     🥂
                 </div>
                 <span class="block text-xs font-bold uppercase tracking-widest text-goldDark mb-2">
-                    Finally Official
+                    High Score Unlocked
                 </span>
                 <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-midnight mb-3">
                     Best Plot Twist Ever ✨
                 </h2>
                 <p class="text-charcoal/85 text-base sm:text-lg max-w-md mx-auto leading-relaxed mb-6">
-                    Knew you couldn't say no. Screenshot this and send it—no backing out now. 💛
+                    Knew you'd cave. Screenshot this trophy and send it over—no refunds. 💛
                 </p>
-                <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blush/70 border border-roseSoft/50 text-midnight text-sm font-medium">
-                    <span>Riddhi + Me = Locked In</span>
-                    <span>✨</span>
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blush/80 border border-roseSoft/50 text-midnight text-sm font-semibold">
+                        <span>Riddhi + Me = Official</span>
+                        <span>✨</span>
+                    </div>
+                    <button
+                        id="exit-btn"
+                        type="button"
+                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-midnight text-cream text-sm font-semibold hover:bg-charcoal transition cursor-pointer"
+                    >
+                        <span>Exit &amp; Lock Vault</span>
+                        <span>🔐</span>
+                    </button>
                 </div>
             </div>
         </section>
-
-        <footer class="text-center mt-12 text-xs text-charcoal/50">
-            Made with zero subtlety &amp; maximum affection ✨
-        </footer>
     </main>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // 1. Bokeh Background
+            const PASSCODE = '5/11/2009';
+
+            // Web Audio API Chime Engine
+            let audioCtx = null;
+            let chimeEnabled = false;
+            const chimeBtn = document.getElementById('chime-toggle-btn');
+            const chimeIcon = document.getElementById('chime-icon');
+            const chimeLabel = document.getElementById('chime-label');
+
+            function ensureAudioCtx() {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (!Ctx) return null;
+                if (!audioCtx) audioCtx = new Ctx();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                return audioCtx;
+            }
+
+            function playChime(notes = [523.25, 659.25, 783.99], step = 0.08, duration = 0.45, gainPeak = 0.06) {
+                if (!chimeEnabled) return;
+                const ctx = ensureAudioCtx();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                notes.forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + i * step);
+                    gain.gain.setValueAtTime(0.0001, now + i * step);
+                    gain.gain.exponentialRampToValueAtTime(gainPeak, now + i * step + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + i * step + duration);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + i * step);
+                    osc.stop(now + i * step + duration + 0.03);
+                });
+            }
+
+            chimeBtn.addEventListener('click', () => {
+                chimeEnabled = !chimeEnabled;
+                chimeBtn.setAttribute('aria-pressed', String(chimeEnabled));
+                chimeIcon.textContent = chimeEnabled ? '🔔' : '🔇';
+                chimeLabel.textContent = chimeEnabled ? 'Chime: On' : 'Chime: Off';
+                chimeBtn.classList.toggle('bg-champagne/80', chimeEnabled);
+                chimeBtn.classList.toggle('bg-white/85', !chimeEnabled);
+                if (chimeEnabled) playChime([587.33, 880], 0.09, 0.35, 0.055);
+            });
+
+            // Bokeh background
             const bokehCanvas = document.getElementById('bokeh-canvas');
             const bCtx = bokehCanvas.getContext('2d');
-            let bokehParticles = [];
+            const bokehList = [];
 
-            function resizeBokeh() {
-                bokehCanvas.width = window.innerWidth;
-                bokehCanvas.height = window.innerHeight;
-            }
-            resizeBokeh();
-            window.addEventListener('resize', resizeBokeh);
-
-            class BokehLight {
-                constructor() { this.reset(true); }
-                reset(randomY = false) {
-                    this.x = Math.random() * bokehCanvas.width;
-                    this.y = randomY ? Math.random() * bokehCanvas.height : bokehCanvas.height + 30;
-                    this.radius = Math.random() * 14 + 4;
-                    this.speedY = -(Math.random() * 0.35 + 0.12);
-                    this.speedX = (Math.random() - 0.5) * 0.25;
-                    this.alpha = Math.random() * 0.32 + 0.1;
-                    this.pulseSpeed = Math.random() * 0.015 + 0.005;
-                    this.pulsePhase = Math.random() * Math.PI * 2;
-                    const colors = ['212, 175, 55', '243, 229, 171', '232, 180, 184', '255, 223, 140'];
-                    this.color = colors[Math.floor(Math.random() * colors.length)];
-                }
-                update() {
-                    this.y += this.speedY;
-                    this.x += this.speedX;
-                    this.pulsePhase += this.pulseSpeed;
-                    if (this.y < -30) this.reset(false);
-                }
-                draw() {
-                    const currentAlpha = this.alpha + Math.sin(this.pulsePhase) * 0.08;
-                    const grad = bCtx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.radius);
-                    grad.addColorStop(0, `rgba(${this.color}, ${Math.max(0.02, currentAlpha)})`);
-                    grad.addColorStop(1, `rgba(${this.color}, 0)`);
-                    bCtx.beginPath();
-                    bCtx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                    bCtx.fillStyle = grad;
-                    bCtx.fill();
-                }
-            }
-
-            const bokehCount = window.innerWidth < 640 ? 28 : 48;
-            for (let i = 0; i < bokehCount; i++) bokehParticles.push(new BokehLight());
-
-            function animateBokeh() {
-                bCtx.clearRect(0, 0, bokehCanvas.width, bokehCanvas.height);
-                bokehParticles.forEach(p => { p.update(); p.draw(); });
-                requestAnimationFrame(animateBokeh);
-            }
-            animateBokeh();
-
-            // 2. FX Canvas
             const fxCanvas = document.getElementById('fx-canvas');
             const fxCtx = fxCanvas.getContext('2d');
-            let fxParticles = [];
-
-            function resizeFx() {
-                fxCanvas.width = window.innerWidth;
-                fxCanvas.height = window.innerHeight;
+            function resizeCanvases() {
+                bokehCanvas.width = fxCanvas.width = window.innerWidth;
+                bokehCanvas.height = fxCanvas.height = window.innerHeight;
             }
-            resizeFx();
-            window.addEventListener('resize', resizeFx);
+            resizeCanvases();
+            window.addEventListener('resize', resizeCanvases);
 
-            function spawnBurst(originX, originY, count = 70, includeHearts = false) {
-                const colors = ['#D4AF37', '#F3E5AB', '#E8B4B8', '#FFFDF9', '#F4C2C2', '#C59B27'];
+            const bokehColors = ['212, 175, 55', '243, 229, 171', '232, 180, 184', '255, 223, 140'];
+            for (let i = 0; i < (window.innerWidth < 640 ? 24 : 42); i++) {
+                bokehList.push({
+                    x: Math.random() * bokehCanvas.width,
+                    y: Math.random() * bokehCanvas.height,
+                    r: Math.random() * 14 + 4,
+                    vy: -(Math.random() * 0.35 + 0.12),
+                    vx: (Math.random() - 0.5) * 0.25,
+                    a: Math.random() * 0.28 + 0.08,
+                    p: Math.random() * Math.PI * 2,
+                    c: bokehColors[i % bokehColors.length]
+                });
+            }
+
+            function drawBokeh() {
+                bCtx.clearRect(0, 0, bokehCanvas.width, bokehCanvas.height);
+                bokehList.forEach(o => {
+                    o.y += o.vy; o.x += o.vx; o.p += 0.012;
+                    if (o.y < -30) { o.y = bokehCanvas.height + 30; o.x = Math.random() * bokehCanvas.width; }
+                    const g = bCtx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
+                    g.addColorStop(0, `rgba(${o.c}, ${Math.max(0.02, o.a + Math.sin(o.p) * 0.07)})`);
+                    g.addColorStop(1, `rgba(${o.c}, 0)`);
+                    bCtx.beginPath(); bCtx.arc(o.x, o.y, o.r, 0, Math.PI * 2); bCtx.fillStyle = g; bCtx.fill();
+                });
+                requestAnimationFrame(drawBokeh);
+            }
+            drawBokeh();
+
+            // Confetti + Hearts FX
+            const fxList = [];
+            function spawnBurst(x, y, count = 65, hearts = false) {
+                const palette = ['#D4AF37', '#F3E5AB', '#E8B4B8', '#FFFDF9', '#C59B27'];
                 for (let i = 0; i < count; i++) {
-                    const angle = Math.random() * Math.PI * 2;
-                    const velocity = Math.random() * 8 + 2.5;
-                    fxParticles.push({
-                        x: originX,
-                        y: originY,
-                        vx: Math.cos(angle) * velocity,
-                        vy: Math.sin(angle) * velocity - 3.5,
-                        size: Math.random() * 7 + 4,
-                        color: colors[Math.floor(Math.random() * colors.length)],
-                        alpha: 1,
-                        decay: Math.random() * 0.012 + 0.008,
-                        gravity: 0.14,
-                        rotation: Math.random() * 360,
-                        rotSpeed: (Math.random() - 0.5) * 8,
-                        type: includeHearts && Math.random() > 0.45 ? 'heart' : 'confetti'
+                    const ang = Math.random() * Math.PI * 2;
+                    const spd = Math.random() * 8 + 2.5;
+                    fxList.push({
+                        x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 3.5,
+                        s: Math.random() * 7 + 4, c: palette[i % palette.length],
+                        a: 1, d: Math.random() * 0.013 + 0.008, g: 0.14,
+                        rot: Math.random() * 360, vr: (Math.random() - 0.5) * 8,
+                        heart: hearts && Math.random() > 0.45
                     });
                 }
             }
 
-            function drawHeart(ctx, x, y, size, color, alpha) {
-                ctx.save();
-                ctx.globalAlpha = alpha;
-                ctx.fillStyle = color;
-                ctx.translate(x, y);
-                ctx.beginPath();
-                const topCurveHeight = size * 0.3;
-                ctx.moveTo(0, topCurveHeight);
-                ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
-                ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.15, 0, size);
-                ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.15, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
-                ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
-                ctx.closePath();
-                ctx.fill();
-                ctx.restore();
-            }
-
-            function animateFx() {
+            function drawFx() {
                 fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
-                for (let i = fxParticles.length - 1; i >= 0; i--) {
-                    const p = fxParticles[i];
-                    p.x += p.vx;
-                    p.y += p.vy;
-                    p.vy += p.gravity;
-                    p.vx *= 0.99;
-                    p.rotation += p.rotSpeed;
-                    p.alpha -= p.decay;
-
-                    if (p.alpha <= 0) { fxParticles.splice(i, 1); continue; }
-
-                    if (p.type === 'heart') {
-                        drawHeart(fxCtx, p.x, p.y, p.size * 1.4, p.color, p.alpha);
+                for (let i = fxList.length - 1; i >= 0; i--) {
+                    const p = fxList[i];
+                    p.x += p.vx; p.y += p.vy; p.vy += p.g; p.rot += p.vr; p.a -= p.d;
+                    if (p.a <= 0) { fxList.splice(i, 1); continue; }
+                    fxCtx.save();
+                    fxCtx.globalAlpha = p.a;
+                    fxCtx.translate(p.x, p.y);
+                    fxCtx.fillStyle = p.c;
+                    if (p.heart) {
+                        const s = p.s * 1.3;
+                        fxCtx.beginPath();
+                        fxCtx.moveTo(0, s * 0.3);
+                        fxCtx.bezierCurveTo(0, 0, -s / 2, 0, -s / 2, s * 0.3);
+                        fxCtx.bezierCurveTo(-s / 2, s * 0.75, 0, s * 0.9, 0, s);
+                        fxCtx.bezierCurveTo(0, s * 0.9, s / 2, s * 0.75, s / 2, s * 0.3);
+                        fxCtx.bezierCurveTo(s / 2, 0, 0, 0, 0, s * 0.3);
+                        fxCtx.fill();
                     } else {
-                        fxCtx.save();
-                        fxCtx.globalAlpha = p.alpha;
-                        fxCtx.translate(p.x, p.y);
-                        fxCtx.rotate((p.rotation * Math.PI) / 180);
-                        fxCtx.fillStyle = p.color;
-                        fxCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
-                        fxCtx.restore();
+                        fxCtx.rotate((p.rot * Math.PI) / 180);
+                        fxCtx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
                     }
+                    fxCtx.restore();
                 }
-                requestAnimationFrame(animateFx);
+                requestAnimationFrame(drawFx);
             }
-            animateFx();
+            drawFx();
 
-            // 3. Envelope Open
-            const envelopeScreen = document.getElementById('envelope-screen');
-            const envelopeTrigger = document.getElementById('envelope-trigger');
-            const tapPromptBtn = document.getElementById('tap-prompt-btn');
-            const envelopeBox = document.getElementById('envelope-box');
+            // Screen references
+            const lockScreen = document.getElementById('lock-screen');
+            const lockCard = document.getElementById('lock-card');
+            const lockForm = document.getElementById('lock-form');
+            const passInput = document.getElementById('passcode-input');
+            const lockError = document.getElementById('lock-error');
+            const envScreen = document.getElementById('envelope-screen');
+            const envBox = document.getElementById('envelope-box');
             const mainContent = document.getElementById('main-content');
-            let isOpened = false;
+            let opened = false;
 
+            // Password gate submit
+            lockForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const entered = passInput.value.trim();
+                if (entered === PASSCODE) {
+                    lockError.textContent = '';
+                    playChime([523.25, 659.25, 783.99], 0.08, 0.4, 0.055);
+                    const r = lockCard.getBoundingClientRect();
+                    spawnBurst(r.left + r.width / 2, r.top + r.height / 2, 40, false);
+
+                    lockScreen.style.opacity = '0';
+                    setTimeout(() => {
+                        lockScreen.classList.add('hidden');
+                        envScreen.classList.remove('hidden');
+                        envScreen.classList.add('flex');
+                        requestAnimationFrame(() => envScreen.classList.remove('opacity-0'));
+                    }, 350);
+                } else {
+                    lockError.textContent = 'Incorrect passcode.';
+                    lockCard.classList.remove('shake-gate');
+                    void lockCard.offsetWidth;
+                    lockCard.classList.add('shake-gate');
+                    playChime([261.63, 220], 0.08, 0.22, 0.04);
+                }
+            });
+
+            // Envelope open
             function openEnvelope() {
-                if (isOpened) return;
-                isOpened = true;
-                envelopeBox.classList.add('envelope-open');
-
-                const rect = envelopeBox.getBoundingClientRect();
-                spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 60, true);
-
+                if (opened) return;
+                opened = true;
+                envBox.classList.add('envelope-open');
+                playChime([523.25, 659.25, 783.99, 1046.5], 0.09, 0.5, 0.055);
+                const r = envBox.getBoundingClientRect();
+                spawnBurst(r.left + r.width / 2, r.top + r.height / 2, 60, true);
+                setTimeout(() => { envScreen.style.opacity = '0'; envScreen.style.transform = 'scale(0.96)'; }, 800);
                 setTimeout(() => {
-                    envelopeScreen.style.opacity = '0';
-                    envelopeScreen.style.transform = 'scale(0.96)';
-                }, 900);
-
-                setTimeout(() => {
-                    envelopeScreen.classList.add('hidden');
+                    envScreen.classList.add('hidden');
+                    envScreen.classList.remove('flex');
                     mainContent.classList.remove('hidden');
                     window.scrollTo({ top: 0, behavior: 'instant' });
-                    requestAnimationFrame(() => {
-                        mainContent.classList.remove('opacity-0');
-                        initScrollReveals();
-                    });
-                }, 1450);
+                    requestAnimationFrame(() => mainContent.classList.remove('opacity-0'));
+                }, 1300);
             }
+            document.getElementById('envelope-trigger').addEventListener('click', openEnvelope);
+            document.getElementById('tap-prompt-btn').addEventListener('click', openEnvelope);
 
-            envelopeTrigger.addEventListener('click', openEnvelope);
-            tapPromptBtn.addEventListener('click', openEnvelope);
-            envelopeTrigger.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnvelope(); }
-            });
-
-            // 4. Scroll Reveal
-            function initScrollReveals() {
-                const items = document.querySelectorAll('.reveal-item');
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach((entry, idx) => {
-                        if (entry.isIntersecting) {
-                            setTimeout(() => { entry.target.classList.add('is-visible'); }, Math.min(idx * 90, 350));
-                            observer.unobserve(entry.target);
-                        }
-                    });
-                }, { threshold: 0.12 });
-                items.forEach(el => observer.observe(el));
-            }
-
-            // 5. Photo 3D Tilt
+            // Photo tilt
             const photoCard = document.getElementById('photo-card');
-            if (photoCard) {
-                photoCard.addEventListener('mousemove', (e) => {
-                    const rect = photoCard.getBoundingClientRect();
-                    const rotateY = ((e.clientX - rect.left) / rect.width - 0.5) * 12;
-                    const rotateX = (0.5 - (e.clientY - rect.top) / rect.height) * 12;
-                    photoCard.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
-                });
-                photoCard.addEventListener('mouseleave', () => {
-                    photoCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
-                });
-            }
+            photoCard.addEventListener('mousemove', (e) => {
+                const r = photoCard.getBoundingClientRect();
+                const ry = ((e.clientX - r.left) / r.width - 0.5) * 12;
+                const rx = (0.5 - (e.clientY - r.top) / r.height) * 12;
+                photoCard.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) scale(1.02)`;
+            });
+            photoCard.addEventListener('mouseleave', () => { photoCard.style.transform = ''; });
 
-            // 6. Interactive Perks Toggle
-            const perkItems = document.querySelectorAll('[data-perk]');
-            const perkCounter = document.getElementById('perk-counter');
-            let claimedPerks = 0;
-
-            perkItems.forEach((item) => {
-                item.addEventListener('click', () => {
-                    if (item.dataset.claimed === 'true') return;
-                    item.dataset.claimed = 'true';
-                    claimedPerks++;
-                    const box = item.querySelector('.perk-box');
-                    box.classList.remove('bg-gold/15');
-                    box.classList.add('bg-gold', 'text-white');
-                    box.querySelector('svg').classList.remove('text-goldDark');
-                    box.querySelector('svg').classList.add('text-white');
-                    item.classList.add('ring-1', 'ring-gold/40');
-                    perkCounter.textContent = `${claimedPerks} / ${perkItems.length} claimed`;
-                    const r = box.getBoundingClientRect();
-                    spawnBurst(r.left + r.width / 2, r.top + r.height / 2, 18, false);
-                });
+            // Title switcher
+            const titles = ['Main Character 👑', 'Chief Tease 😏', 'Plot Twist ✨', 'Crown Holder 💛'];
+            let tIdx = 0;
+            document.getElementById('title-cycle-btn').addEventListener('click', () => {
+                tIdx = (tIdx + 1) % titles.length;
+                document.getElementById('title-label').textContent = titles[tIdx];
+                playChime([659.25, 783.99], 0.06, 0.25, 0.04);
             });
 
-            // 7. Dodging Button + Yes Celebration
+            // Arcade progress tracking
+            const cleared = { meter: false, catch: false, spin: false };
+            const arcadeBadge = document.getElementById('arcade-badge');
+            function syncArcade() {
+                const done = Object.values(cleared).filter(Boolean).length;
+                arcadeBadge.textContent = `${done} / 3 Cleared`;
+                if (done === 3) arcadeBadge.classList.add('bg-champagne', 'text-midnight');
+            }
+
+            // Game 1: Vibe Meter
+            let meterVal = 24;
+            const meterBar = document.getElementById('meter-bar');
+            const meterPct = document.getElementById('meter-pct');
+            const meterStatus = document.getElementById('meter-status');
+            document.getElementById('meter-btn').addEventListener('click', (e) => {
+                meterVal = Math.min(140, meterVal + 16);
+                meterBar.style.width = `${Math.min(100, meterVal)}%`;
+                meterPct.textContent = `${meterVal}%`;
+                playChime([440 + meterVal * 2.5], 0.01, 0.14, 0.035);
+                if (meterVal >= 100) {
+                    cleared.meter = true;
+                    syncArcade();
+                    meterStatus.textContent = 'OVERFLOW: Suspiciously obvious crush detected.';
+                    const r = e.currentTarget.getBoundingClientRect();
+                    spawnBurst(r.left + r.width / 2, r.top, 24, true);
+                } else {
+                    meterStatus.textContent = meterVal > 60 ? 'Almost there—don’t hold back!' : 'Getting warmer...';
+                }
+            });
+
+            // Game 2: Catch Hearts
+            const arena = document.getElementById('catch-arena');
+            const placeholder = document.getElementById('catch-placeholder');
+            const catchScoreEl = document.getElementById('catch-score');
+            let catchTimer = null;
+            let caught = 0;
+
+            document.getElementById('catch-start-btn').addEventListener('click', () => {
+                clearInterval(catchTimer);
+                arena.querySelectorAll('.heart-target').forEach(el => el.remove());
+                placeholder.classList.add('hidden');
+                caught = 0;
+                catchScoreEl.textContent = '0 / 5 💛';
+                playChime([523.25, 659.25], 0.07, 0.22, 0.04);
+
+                let ticks = 0;
+                catchTimer = setInterval(() => {
+                    ticks++;
+                    if (ticks > 16 || caught >= 5) {
+                        clearInterval(catchTimer);
+                        arena.querySelectorAll('.heart-target').forEach(el => el.remove());
+                        placeholder.classList.remove('hidden');
+                        placeholder.textContent = caught >= 5 ? 'Cleared! You caught all 5 ✨' : 'Time up—tap Start Sprint to retry!';
+                        return;
+                    }
+                    const h = document.createElement('button');
+                    h.type = 'button';
+                    h.className = 'heart-target text-2xl';
+                    h.textContent = ticks % 2 === 0 ? '💛' : '🤍';
+                    h.style.left = `${Math.random() * 78 + 6}%`;
+                    h.style.top = `${Math.random() * 70 + 8}%`;
+                    h.addEventListener('click', (ev) => {
+                        caught++;
+                        catchScoreEl.textContent = `${Math.min(5, caught)} / 5 💛`;
+                        playChime([783.99, 1046.5], 0.05, 0.22, 0.045);
+                        spawnBurst(ev.clientX, ev.clientY, 16, true);
+                        h.remove();
+                        if (caught >= 5) { cleared.catch = true; syncArcade(); }
+                    });
+                    arena.appendChild(h);
+                    setTimeout(() => h.remove(), 1500);
+                }, 650);
+            });
+
+            // Game 3: Spin Verdict
+            const verdicts = [
+                '"Verdict: You owe me a dramatic smile right now."',
+                '"Truth: I already told my friends you’re unmatched."',
+                '"Tease: Acting unbothered isn’t fooling anyone."',
+                '"Bonus Rule: Saying yes makes all future hair jokes illegal."'
+            ];
+            let sIdx = 0;
+            document.getElementById('spin-btn').addEventListener('click', (e) => {
+                sIdx = (sIdx + 1) % verdicts.length;
+                document.getElementById('spin-output').textContent = verdicts[sIdx];
+                cleared.spin = true;
+                syncArcade();
+                playChime([587.33, 739.99, 880], 0.06, 0.28, 0.045);
+                const r = e.currentTarget.getBoundingClientRect();
+                spawnBurst(r.left + r.width / 2, r.top, 20, false);
+            });
+
+            // Dodging No/Later + Yes Finale
             const maybeBtn = document.getElementById('maybe-btn');
             const yesBtn = document.getElementById('yes-btn');
             const teasingMsg = document.getElementById('teasing-message');
-            const questionState = document.getElementById('question-state');
-            const unlockedState = document.getElementById('unlocked-state');
-
-            const teasingLines = [
-                "Haha okay, keep chasing that button 😌",
-                "Why are you fighting destiny like this?",
-                "Button not found. Try the shiny gold one ✨",
-                "Even your cursor knows the right answer 💛",
-                "Fine, I'll take that as a very loud YES 🥂"
+            const lines = [
+                'Nice reflex, still not working 😌',
+                'Why are you running from your own fan club?',
+                '404: Rejection unavailable.',
+                'Just press the shiny gold one 💛'
             ];
-            let dodgeCount = 0;
+            let dodges = 0;
             let yesScale = 1;
 
-            function dodgeButton() {
-                const maxX = window.innerWidth < 640 ? 60 : 120;
-                const maxY = 48;
-                const randomX = (Math.random() * 2 - 1) * maxX;
-                const randomY = (Math.random() * 2 - 1) * maxY;
-                maybeBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
-                teasingMsg.textContent = teasingLines[dodgeCount % teasingLines.length];
-                dodgeCount++;
-
+            function dodge() {
+                const mx = window.innerWidth < 640 ? 60 : 120;
+                const my = 45;
+                maybeBtn.style.transform = `translate(${(Math.random() * 2 - 1) * mx}px, ${(Math.random() * 2 - 1) * my}px)`;
+                teasingMsg.textContent = lines[dodges++ % lines.length];
                 yesScale = Math.min(1.18, yesScale + 0.04);
                 yesBtn.style.transform = `scale(${yesScale})`;
+                playChime([392, 349.23], 0.06, 0.16, 0.035);
             }
+            maybeBtn.addEventListener('mouseenter', dodge);
+            maybeBtn.addEventListener('click', (e) => { e.preventDefault(); dodge(); });
 
-            maybeBtn.addEventListener('mouseenter', dodgeButton);
-            maybeBtn.addEventListener('click', (e) => { e.preventDefault(); dodgeButton(); });
+            const qState = document.getElementById('question-state');
+            const uState = document.getElementById('unlocked-state');
 
             yesBtn.addEventListener('click', () => {
-                const rect = yesBtn.getBoundingClientRect();
-                const centerX = rect.left + rect.width / 2;
-                const centerY = rect.top + rect.height / 2;
+                playChime([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.08, 0.65, 0.065);
+                const r = yesBtn.getBoundingClientRect();
+                spawnBurst(r.left + r.width / 2, r.top + r.height / 2, 105, true);
+                setTimeout(() => spawnBurst(window.innerWidth * 0.25, window.innerHeight * 0.4, 60, true), 220);
+                setTimeout(() => spawnBurst(window.innerWidth * 0.75, window.innerHeight * 0.4, 60, true), 440);
 
-                spawnBurst(centerX, centerY, 105, true);
-                setTimeout(() => spawnBurst(window.innerWidth * 0.25, window.innerHeight * 0.4, 60, true), 240);
-                setTimeout(() => spawnBurst(window.innerWidth * 0.75, window.innerHeight * 0.4, 60, true), 460);
-
-                questionState.style.opacity = '0';
-                questionState.style.transition = 'opacity 0.4s ease';
-
+                qState.style.opacity = '0';
                 setTimeout(() => {
-                    questionState.classList.add('hidden');
-                    unlockedState.classList.remove('hidden');
-                    requestAnimationFrame(() => { unlockedState.classList.remove('opacity-0'); });
-                }, 400);
+                    qState.classList.add('hidden');
+                    uState.classList.remove('hidden');
+                    requestAnimationFrame(() => uState.classList.remove('opacity-0'));
+                }, 380);
+            });
+
+            // Exit & Lock Vault back to password screen
+            document.getElementById('exit-btn').addEventListener('click', () => {
+                playChime([440, 349.23, 261.63], 0.08, 0.35, 0.05);
+                clearInterval(catchTimer);
+                arena.querySelectorAll('.heart-target').forEach(el => el.remove());
+                placeholder.classList.remove('hidden');
+                placeholder.textContent = 'Hit Start to spawn hearts ✨';
+
+                opened = false;
+                dodges = 0;
+                yesScale = 1;
+                meterVal = 24;
+                caught = 0;
+                cleared.meter = cleared.catch = cleared.spin = false;
+                syncArcade();
+                meterBar.style.width = '24%';
+                meterPct.textContent = '24%';
+                meterStatus.textContent = 'Still in denial? Tap faster.';
+                catchScoreEl.textContent = '0 / 5 💛';
+                maybeBtn.style.transform = '';
+                yesBtn.style.transform = '';
+                envBox.classList.remove('envelope-open');
+                passInput.value = '';
+                lockError.textContent = '';
+
+                uState.classList.add('hidden', 'opacity-0');
+                qState.classList.remove('hidden');
+                qState.style.opacity = '1';
+
+                mainContent.classList.add('opacity-0');
+                setTimeout(() => {
+                    mainContent.classList.add('hidden');
+                    envScreen.classList.add('hidden');
+                    envScreen.classList.remove('flex');
+                    lockScreen.classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'instant' });
+                    requestAnimationFrame(() => {
+                        lockScreen.style.opacity = '1';
+                        envScreen.style.opacity = '1';
+                        envScreen.style.transform = '';
+                    });
+                }, 350);
             });
         });
     </script>
