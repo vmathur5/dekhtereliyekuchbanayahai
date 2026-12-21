@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>A Question For You ✨</title>
-    
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- Google Fonts: Playfair Display, Dancing Script, Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,7 +66,7 @@
             pointer-events: none;
         }
 
-        /* Interactive Envelope */
+        /* 1. Interactive Envelope */
         .envelope-wrapper {
             perspective: 1200px;
             cursor: pointer;
@@ -85,4 +85,695 @@
             box-shadow: 0 24px 50px -12px rgba(181, 141, 37, 0.28), 0 8px 20px rgba(30, 27, 36, 0.08);
             border: 1px solid rgba(212, 175, 55, 0.35);
         }
-        @media (min-width: 64
+        @media (min-width: 640px) {
+            .envelope {
+                width: 360px;
+                height: 240px;
+            }
+        }
+
+        .envelope-back {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, #E8D5B5 0%, #F5E9D3 100%);
+            border-radius: 12px;
+            z-index: 1;
+        }
+
+        .envelope-letter {
+            position: absolute;
+            left: 50%;
+            bottom: 12px;
+            transform: translateX(-50%);
+            width: 88%;
+            height: 85%;
+            background: #FFFDF9;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+        }
+
+        .envelope-pocket {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            border-radius: 12px;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .envelope-pocket::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #F7ECD8 50%, transparent 50%);
+            clip-path: polygon(0 0, 50% 52%, 0 100%);
+        }
+        .envelope-pocket::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(225deg, #F3E4C9 50%, transparent 50%);
+            clip-path: polygon(100% 0, 50% 52%, 100% 100%);
+        }
+        .envelope-bottom-flap {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 62%;
+            background: linear-gradient(180deg, #FBF4E6 0%, #EFE0C4 100%);
+            clip-path: polygon(0 100%, 50% 18%, 100% 100%);
+            z-index: 4;
+            border-radius: 0 0 12px 12px;
+            filter: drop-shadow(0 -2px 4px rgba(181, 141, 37, 0.12));
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 58%;
+            background: linear-gradient(180deg, #F9EEDB 0%, #EAD6B3 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s step-end;
+            z-index: 5;
+            border-radius: 12px 12px 0 0;
+            filter: drop-shadow(0 4px 6px rgba(30, 27, 36, 0.08));
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 32% 32%, #F6DF8D 0%, #D4AF37 45%, #9E7818 100%);
+            box-shadow: 0 0 22px rgba(212, 175, 55, 0.65), inset 0 2px 5px rgba(255, 255, 255, 0.6), inset 0 -3px 6px rgba(107, 78, 12, 0.5);
+            z-index: 6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(255, 245, 210, 0.55);
+            transition: transform 0.5s ease, opacity 0.4s ease;
+            animation: sealPulse 2.6s ease-in-out infinite;
+        }
+        @keyframes sealPulse {
+            0%, 100% { box-shadow: 0 0 18px rgba(212, 175, 55, 0.55), inset 0 2px 5px rgba(255, 255, 255, 0.6); }
+            50% { box-shadow: 0 0 32px rgba(212, 175, 55, 0.9), inset 0 2px 5px rgba(255, 255, 255, 0.75); }
+        }
+
+        .envelope-open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+        .envelope-open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(1.3);
+        }
+        .envelope-open .envelope-letter {
+            transform: translate(-50%, -72%);
+            z-index: 4;
+        }
+
+        /* 2. Photo Arch & Tilt */
+        .photo-tilt-container {
+            perspective: 1000px;
+        }
+        .photo-frame {
+            transition: transform 0.25s ease-out, box-shadow 0.35s ease;
+            transform-style: preserve-3d;
+            box-shadow: 0 20px 50px -12px rgba(212, 175, 55, 0.28), 0 10px 25px -5px rgba(30, 27, 36, 0.08);
+        }
+        .photo-frame:hover {
+            box-shadow: 0 28px 60px -12px rgba(212, 175, 55, 0.42), 0 14px 30px -6px rgba(30, 27, 36, 0.1);
+        }
+        .photo-arch {
+            border-radius: 180px 180px 24px 24px;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: floatSlow 5.5s ease-in-out infinite;
+        }
+
+        /* 3. Reveal & Checkmarks */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-item.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .check-path {
+            stroke-dasharray: 40;
+            stroke-dashoffset: 40;
+            transition: stroke-dashoffset 0.7s cubic-bezier(0.65, 0, 0.45, 1);
+        }
+        .is-visible .check-path {
+            stroke-dashoffset: 0;
+        }
+
+        .paper-card {
+            background: rgba(255, 253, 249, 0.86);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 55, 0.24);
+            box-shadow: 0 18px 45px -15px rgba(181, 141, 37, 0.14), 0 4px 16px rgba(30, 27, 36, 0.04);
+        }
+
+        #maybe-btn {
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-champagne selection:text-midnight">
+
+    <canvas id="bokeh-canvas"></canvas>
+    <canvas id="fx-canvas"></canvas>
+
+    <!-- SCREEN 1: ENVELOPE -->
+    <section id="envelope-screen" class="relative z-20 min-h-screen flex flex-col items-center justify-center px-6 py-12 transition-all duration-700">
+        <div class="text-center mb-10 animate-float">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-white/75 border border-gold/30 text-goldDark text-xs font-semibold tracking-widest uppercase mb-4 shadow-sm">
+                Sealed With A Crush 💌
+            </span>
+            <h1 class="font-serif text-3xl sm:text-5xl font-semibold text-midnight tracking-tight">
+                A Question For You...
+            </h1>
+            <p class="text-charcoal/75 text-sm sm:text-base mt-2.5">
+                Warning: contains excessive hype &amp; one very bold question
+            </p>
+        </div>
+
+        <div id="envelope-trigger" class="envelope-wrapper select-none" role="button" tabindex="0" aria-label="Open proposal envelope">
+            <div id="envelope-box" class="envelope">
+                <div class="envelope-back"></div>
+
+                <div class="envelope-letter">
+                    <span class="font-script text-2xl sm:text-3xl text-goldDark">Will You Be Mine?</span>
+                    <div class="w-12 h-0.5 bg-gold/40 rounded-full my-2"></div>
+                    <p class="text-[11px] sm:text-xs text-charcoal/70 text-center">
+                        Tap to unlock the full pitch ✨
+                    </p>
+                </div>
+
+                <div class="envelope-pocket"></div>
+                <div class="envelope-bottom-flap"></div>
+                <div class="envelope-flap"></div>
+
+                <div class="wax-seal">
+                    <svg class="w-6 h-6 text-cream drop-shadow-sm" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <button id="tap-prompt-btn" class="mt-10 group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/80 hover:bg-white border border-gold/30 text-charcoal text-sm font-medium shadow-sm transition-all duration-300 hover:shadow-md">
+            <span>Open the envelope</span>
+            <span class="inline-block transition-transform duration-300 group-hover:translate-x-1">✨</span>
+        </button>
+    </section>
+
+    <!-- SCREEN 2: MAIN PROPOSAL EXPERIENCE -->
+    <main id="main-content" class="relative z-10 hidden opacity-0 transition-opacity duration-1000 max-w-3xl mx-auto px-5 sm:px-8 py-12 sm:py-20">
+
+        <!-- 1. Photo Spotlight -->
+        <header class="text-center mb-14 sm:mb-16">
+            <div class="reveal-item inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-gold/30 text-goldDark text-xs font-semibold tracking-widest uppercase mb-6 shadow-sm">
+                <span>Exhibit A</span>
+                <span>•</span>
+                <span>Unfairly Photogenic</span>
+            </div>
+
+            <div class="reveal-item photo-tilt-container flex justify-center mb-7">
+                <div id="photo-card" class="photo-frame bg-white p-3.5 sm:p-4 pb-6 sm:pb-7 rounded-[28px] max-w-[300px] sm:max-w-[340px] w-full border border-gold/25 relative">
+                    <span class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-cream border border-gold/40 shadow-md flex items-center justify-center text-base">👑</span>
+                    <span class="absolute -bottom-3 -left-3 w-9 h-9 rounded-full bg-blush border border-roseSoft/50 shadow-md flex items-center justify-center text-base">💛</span>
+
+                    <div class="photo-arch overflow-hidden bg-blush/40 aspect-[4/5] w-full relative ring-1 ring-gold/20">
+                        <img
+                            src="947723066_17943799275393011_225826739135693632_n.jpg"
+                            alt="Riddhi looking effortlessly gorgeous"
+                            class="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
+                            onerror="this.onerror=null; this.src='https://placehold.co/600x750/F6E2E2/1E1B24?text=Main+Character+Energy';"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-midnight/15 via-transparent to-champagne/10 pointer-events-none"></div>
+                    </div>
+
+                    <p class="font-serif italic text-charcoal text-sm sm:text-base mt-5 px-2 leading-snug">
+                        "Case closed. Nobody else stood a chance ✨"
+                    </p>
+                </div>
+            </div>
+
+            <h1 class="reveal-item font-serif text-3xl sm:text-5xl font-semibold text-midnight leading-tight">
+                Okay Riddhi, Be Honest.
+            </h1>
+            <p class="reveal-item font-script text-2xl sm:text-3xl text-goldDark mt-2">
+                Did you really think I wouldn't shoot my shot?
+            </p>
+        </header>
+
+        <!-- 2. Playful Letter -->
+        <article class="paper-card rounded-3xl p-6 sm:p-10 md:p-12 mb-10 sm:mb-12 relative overflow-hidden">
+            <div class="absolute -top-20 -right-20 w-56 h-56 bg-champagne/30 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-20 -left-20 w-56 h-56 bg-blush/40 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 space-y-5 sm:space-y-6 text-charcoal/90 text-[15px] sm:text-[17px] leading-relaxed">
+                <p class="reveal-item font-serif text-xl sm:text-2xl text-midnight font-medium">
+                    Dear Riddhi,
+                </p>
+
+                <p class="reveal-item">
+                    I started this whole thing pretending to send a "little note," and somehow my brain still managed to overthink it like a JEE mock test. Except this time, the answer key is very simple: <strong class="text-midnight font-semibold">I really, genuinely like you.</strong>
+                </p>
+
+                <p class="reveal-item">
+                    Somewhere between your chaotic energy, the way you make ordinary conversations feel way too entertaining, and the fact that you're effortlessly 10/10 on your worst day, you officially became my favorite distraction.
+                </p>
+
+                <p class="reveal-item">
+                    So here is my very serious, very playful pitch: <strong class="text-midnight font-semibold">let's upgrade from "just talking" to actually being mine.</strong> No awkward speeches—just good food, terrible jokes, elite playlists, and me hyping you up full-time.
+                </p>
+
+                <div class="reveal-item pt-3 border-t border-gold/20 flex items-center justify-between flex-wrap gap-3">
+                    <div>
+                        <p class="text-xs uppercase tracking-widest text-goldDark font-semibold">Submitted with maximum confidence,</p>
+                        <p class="font-script text-3xl text-midnight mt-1">Your Favorite Plot Twist 💛</p>
+                    </div>
+                    <span class="text-2xl">🥂</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- 3. Reasons + Date Checklist -->
+        <section class="reveal-item paper-card rounded-3xl p-6 sm:p-9 mb-12 sm:mb-14">
+            <div class="flex items-center justify-between flex-wrap gap-3 mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-champagne/60 border border-gold/30 flex items-center justify-center text-lg shadow-sm">
+                        📜
+                    </div>
+                    <div>
+                        <h2 class="font-serif text-xl sm:text-2xl font-semibold text-midnight">
+                            Terms &amp; Perks of Saying Yes
+                        </h2>
+                        <p class="text-xs sm:text-sm text-charcoal/70">Tap any perk to lock it in</p>
+                    </div>
+                </div>
+                <span id="perk-counter" class="text-xs font-semibold px-3 py-1 rounded-full bg-blush/70 text-midnight border border-roseSoft/50">
+                    0 / 3 locked
+                </span>
+            </div>
+
+            <ul class="space-y-4" id="perks-list">
+                <li data-perk class="reveal-item cursor-pointer flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/75 border border-gold/20 hover:border-gold/50 transition-colors">
+                    <div class="perk-box w-6 h-6 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+                        <svg class="w-4 h-4 text-goldDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <path class="check-path" d="M5 13l4 4L19 7" style="transition-delay: 0.15s;"></path>
+                        </svg>
+                    </div>
+                    <span class="text-sm sm:text-base text-charcoal font-medium">
+                        <strong>VIP Compliment Pass:</strong> Instant, unprompted hype whenever you walk into a room.
+                    </span>
+                </li>
+
+                <li data-perk class="reveal-item cursor-pointer flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/75 border border-gold/20 hover:border-gold/50 transition-colors">
+                    <div class="perk-box w-6 h-6 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+                        <svg class="w-4 h-4 text-goldDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <path class="check-path" d="M5 13l4 4L19 7" style="transition-delay: 0.35s;"></path>
+                        </svg>
+                    </div>
+                    <span class="text-sm sm:text-base text-charcoal font-medium">
+                        <strong>First Date Immunity:</strong> You pick the café, dessert, or drive—zero debate allowed.
+                    </span>
+                </li>
+
+                <li data-perk class="reveal-item cursor-pointer flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/75 border border-gold/20 hover:border-gold/50 transition-colors">
+                    <div class="perk-box w-6 h-6 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+                        <svg class="w-4 h-4 text-goldDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <path class="check-path" d="M5 13l4 4L19 7" style="transition-delay: 0.55s;"></path>
+                        </svg>
+                    </div>
+                    <span class="text-sm sm:text-base text-charcoal font-medium">
+                        <strong>Fries Tax Exemption:</strong> Yes, you can steal mine. I'll even order extra.
+                    </span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- 4. Interactive Proposal Section -->
+        <section id="proposal-section" class="reveal-item paper-card rounded-3xl p-7 sm:p-10 text-center relative overflow-hidden">
+            <div id="question-state">
+                <span class="inline-block text-3xl mb-3">🫣</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-midnight mb-2">
+                    So... will you be my girlfriend?
+                </h2>
+                <p id="teasing-message" class="text-sm sm:text-base text-goldDark font-medium min-h-[24px] mb-7 transition-all duration-300">
+                    Fair warning: the "maybe" button has trust issues.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 relative min-h-[120px] sm:min-h-[76px]">
+                    <button
+                        id="yes-btn"
+                        class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-gold to-goldDark text-white font-semibold text-base shadow-lg shadow-gold/30 hover:shadow-xl hover:shadow-gold/40 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer z-10"
+                    >
+                        Yes, obviously 💛
+                    </button>
+
+                    <button
+                        id="maybe-btn"
+                        class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white border border-charcoal/15 text-charcoal font-medium text-base shadow-sm hover:bg-blush/40 cursor-pointer relative z-10"
+                    >
+                        Let me think 🙄
+                    </button>
+                </div>
+            </div>
+
+            <div id="unlocked-state" class="hidden opacity-0 transition-all duration-700 py-4">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-champagne/70 border border-gold/40 text-3xl mb-4 shadow-md animate-bounce">
+                    🥂
+                </div>
+                <span class="block text-xs font-bold uppercase tracking-widest text-goldDark mb-2">
+                    Official Status Updated
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-midnight mb-3">
+                    Best Decision Ever ✨
+                </h2>
+                <p class="text-charcoal/85 text-base sm:text-lg max-w-md mx-auto leading-relaxed mb-6">
+                    No take-backs, no refunds, no loopholes. Screenshot this and send it over—date planning starts right now. 💛
+                </p>
+                <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blush/70 border border-roseSoft/50 text-midnight text-sm font-medium">
+                    <span>Riddhi + Me = Locked In</span>
+                    <span>✨</span>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center mt-12 text-xs text-charcoal/50">
+            Engineered with zero chill &amp; maximum affection ✨
+        </footer>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Bokeh Background
+            const bokehCanvas = document.getElementById('bokeh-canvas');
+            const bCtx = bokehCanvas.getContext('2d');
+            let bokehParticles = [];
+
+            function resizeBokeh() {
+                bokehCanvas.width = window.innerWidth;
+                bokehCanvas.height = window.innerHeight;
+            }
+            resizeBokeh();
+            window.addEventListener('resize', resizeBokeh);
+
+            class BokehLight {
+                constructor() { this.reset(true); }
+                reset(randomY = false) {
+                    this.x = Math.random() * bokehCanvas.width;
+                    this.y = randomY ? Math.random() * bokehCanvas.height : bokehCanvas.height + 30;
+                    this.radius = Math.random() * 14 + 4;
+                    this.speedY = -(Math.random() * 0.35 + 0.12);
+                    this.speedX = (Math.random() - 0.5) * 0.25;
+                    this.alpha = Math.random() * 0.32 + 0.1;
+                    this.pulseSpeed = Math.random() * 0.015 + 0.005;
+                    this.pulsePhase = Math.random() * Math.PI * 2;
+                    const colors = ['212, 175, 55', '243, 229, 171', '232, 180, 184', '255, 223, 140'];
+                    this.color = colors[Math.floor(Math.random() * colors.length)];
+                }
+                update() {
+                    this.y += this.speedY;
+                    this.x += this.speedX;
+                    this.pulsePhase += this.pulseSpeed;
+                    if (this.y < -30) this.reset(false);
+                }
+                draw() {
+                    const currentAlpha = this.alpha + Math.sin(this.pulsePhase) * 0.08;
+                    const grad = bCtx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.radius);
+                    grad.addColorStop(0, `rgba(${this.color}, ${Math.max(0.02, currentAlpha)})`);
+                    grad.addColorStop(1, `rgba(${this.color}, 0)`);
+                    bCtx.beginPath();
+                    bCtx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    bCtx.fillStyle = grad;
+                    bCtx.fill();
+                }
+            }
+
+            const bokehCount = window.innerWidth < 640 ? 28 : 48;
+            for (let i = 0; i < bokehCount; i++) bokehParticles.push(new BokehLight());
+
+            function animateBokeh() {
+                bCtx.clearRect(0, 0, bokehCanvas.width, bokehCanvas.height);
+                bokehParticles.forEach(p => { p.update(); p.draw(); });
+                requestAnimationFrame(animateBokeh);
+            }
+            animateBokeh();
+
+            // 2. FX Canvas
+            const fxCanvas = document.getElementById('fx-canvas');
+            const fxCtx = fxCanvas.getContext('2d');
+            let fxParticles = [];
+
+            function resizeFx() {
+                fxCanvas.width = window.innerWidth;
+                fxCanvas.height = window.innerHeight;
+            }
+            resizeFx();
+            window.addEventListener('resize', resizeFx);
+
+            function spawnBurst(originX, originY, count = 70, includeHearts = false) {
+                const colors = ['#D4AF37', '#F3E5AB', '#E8B4B8', '#FFFDF9', '#F4C2C2', '#C59B27'];
+                for (let i = 0; i < count; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const velocity = Math.random() * 8 + 2.5;
+                    fxParticles.push({
+                        x: originX,
+                        y: originY,
+                        vx: Math.cos(angle) * velocity,
+                        vy: Math.sin(angle) * velocity - 3.5,
+                        size: Math.random() * 7 + 4,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        alpha: 1,
+                        decay: Math.random() * 0.012 + 0.008,
+                        gravity: 0.14,
+                        rotation: Math.random() * 360,
+                        rotSpeed: (Math.random() - 0.5) * 8,
+                        type: includeHearts && Math.random() > 0.45 ? 'heart' : 'confetti'
+                    });
+                }
+            }
+
+            function drawHeart(ctx, x, y, size, color, alpha) {
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                ctx.fillStyle = color;
+                ctx.translate(x, y);
+                ctx.beginPath();
+                const topCurveHeight = size * 0.3;
+                ctx.moveTo(0, topCurveHeight);
+                ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+                ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.15, 0, size);
+                ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.15, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+                ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function animateFx() {
+                fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+                for (let i = fxParticles.length - 1; i >= 0; i--) {
+                    const p = fxParticles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += p.gravity;
+                    p.vx *= 0.99;
+                    p.rotation += p.rotSpeed;
+                    p.alpha -= p.decay;
+
+                    if (p.alpha <= 0) { fxParticles.splice(i, 1); continue; }
+
+                    if (p.type === 'heart') {
+                        drawHeart(fxCtx, p.x, p.y, p.size * 1.4, p.color, p.alpha);
+                    } else {
+                        fxCtx.save();
+                        fxCtx.globalAlpha = p.alpha;
+                        fxCtx.translate(p.x, p.y);
+                        fxCtx.rotate((p.rotation * Math.PI) / 180);
+                        fxCtx.fillStyle = p.color;
+                        fxCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+                        fxCtx.restore();
+                    }
+                }
+                requestAnimationFrame(animateFx);
+            }
+            animateFx();
+
+            // 3. Envelope Open
+            const envelopeScreen = document.getElementById('envelope-screen');
+            const envelopeTrigger = document.getElementById('envelope-trigger');
+            const tapPromptBtn = document.getElementById('tap-prompt-btn');
+            const envelopeBox = document.getElementById('envelope-box');
+            const mainContent = document.getElementById('main-content');
+            let isOpened = false;
+
+            function openEnvelope() {
+                if (isOpened) return;
+                isOpened = true;
+                envelopeBox.classList.add('envelope-open');
+
+                const rect = envelopeBox.getBoundingClientRect();
+                spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 60, true);
+
+                setTimeout(() => {
+                    envelopeScreen.style.opacity = '0';
+                    envelopeScreen.style.transform = 'scale(0.96)';
+                }, 900);
+
+                setTimeout(() => {
+                    envelopeScreen.classList.add('hidden');
+                    mainContent.classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'instant' });
+                    requestAnimationFrame(() => {
+                        mainContent.classList.remove('opacity-0');
+                        initScrollReveals();
+                    });
+                }, 1450);
+            }
+
+            envelopeTrigger.addEventListener('click', openEnvelope);
+            tapPromptBtn.addEventListener('click', openEnvelope);
+            envelopeTrigger.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnvelope(); }
+            });
+
+            // 4. Scroll Reveal
+            function initScrollReveals() {
+                const items = document.querySelectorAll('.reveal-item');
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry, idx) => {
+                        if (entry.isIntersecting) {
+                            setTimeout(() => { entry.target.classList.add('is-visible'); }, Math.min(idx * 90, 350));
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+                items.forEach(el => observer.observe(el));
+            }
+
+            // 5. Photo 3D Tilt
+            const photoCard = document.getElementById('photo-card');
+            if (photoCard) {
+                photoCard.addEventListener('mousemove', (e) => {
+                    const rect = photoCard.getBoundingClientRect();
+                    const rotateY = ((e.clientX - rect.left) / rect.width - 0.5) * 12;
+                    const rotateX = (0.5 - (e.clientY - rect.top) / rect.height) * 12;
+                    photoCard.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+                });
+                photoCard.addEventListener('mouseleave', () => {
+                    photoCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+                });
+            }
+
+            // 6. Interactive Perks Toggle
+            const perkItems = document.querySelectorAll('[data-perk]');
+            const perkCounter = document.getElementById('perk-counter');
+            let lockedPerks = 0;
+
+            perkItems.forEach((item) => {
+                item.addEventListener('click', () => {
+                    if (item.dataset.locked === 'true') return;
+                    item.dataset.locked = 'true';
+                    lockedPerks++;
+                    const box = item.querySelector('.perk-box');
+                    box.classList.remove('bg-gold/15');
+                    box.classList.add('bg-gold', 'text-white');
+                    box.querySelector('svg').classList.remove('text-goldDark');
+                    box.querySelector('svg').classList.add('text-white');
+                    item.classList.add('ring-1', 'ring-gold/40');
+                    perkCounter.textContent = `${lockedPerks} / ${perkItems.length} locked`;
+                    const r = box.getBoundingClientRect();
+                    spawnBurst(r.left + r.width / 2, r.top + r.height / 2, 18, false);
+                });
+            });
+
+            // 7. Dodging Maybe Button + Yes Celebration
+            const maybeBtn = document.getElementById('maybe-btn');
+            const yesBtn = document.getElementById('yes-btn');
+            const teasingMsg = document.getElementById('teasing-message');
+            const questionState = document.getElementById('question-state');
+            const unlockedState = document.getElementById('unlocked-state');
+
+            const teasingLines = [
+                "Nice try, that button is strictly decorative 😌",
+                "Still thinking? I already picked our dessert spot 🍰",
+                "Error 404: Rejection not found in this universe ✨",
+                "Okay fine, I'll even let you win at chess next time ♟️",
+                "Just press the gold one—we both know how this ends 💛"
+            ];
+            let dodgeCount = 0;
+            let yesScale = 1;
+
+            function dodgeButton() {
+                const maxX = window.innerWidth < 640 ? 60 : 120;
+                const maxY = 48;
+                const randomX = (Math.random() * 2 - 1) * maxX;
+                const randomY = (Math.random() * 2 - 1) * maxY;
+                maybeBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+                teasingMsg.textContent = teasingLines[dodgeCount % teasingLines.length];
+                dodgeCount++;
+
+                yesScale = Math.min(1.18, yesScale + 0.04);
+                yesBtn.style.transform = `scale(${yesScale})`;
+            }
+
+            maybeBtn.addEventListener('mouseenter', dodgeButton);
+            maybeBtn.addEventListener('click', (e) => { e.preventDefault(); dodgeButton(); });
+
+            yesBtn.addEventListener('click', () => {
+                const rect = yesBtn.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+
+                spawnBurst(centerX, centerY, 105, true);
+                setTimeout(() => spawnBurst(window.innerWidth * 0.25, window.innerHeight * 0.4, 60, true), 240);
+                setTimeout(() => spawnBurst(window.innerWidth * 0.75, window.innerHeight * 0.4, 60, true), 460);
+
+                questionState.style.opacity = '0';
+                questionState.style.transition = 'opacity 0.4s ease';
+
+                setTimeout(() => {
+                    questionState.classList.add('hidden');
+                    unlockedState.classList.remove('hidden');
+                    requestAnimationFrame(() => { unlockedState.classList.remove('opacity-0'); });
+                }, 400);
+            });
+        });
+    </script>
+</body>
+</html>
