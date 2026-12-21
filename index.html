@@ -170,14 +170,17 @@
                 <span>Private Vault</span>
                 <span>🔐</span>
             </span>
-            <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-midnight mb-6">
+            <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-midnight mb-2">
                 Enter The Passcode
             </h1>
+            <p class="text-xs sm:text-sm text-charcoal/70 mb-6">
+                Hint: my date of birth
+            </p>
 
             <form id="lock-form" class="space-y-4">
                 <input
                     id="passcode-input"
-                    type="password"
+                    type="text"
                     inputmode="numeric"
                     autocomplete="off"
                     aria-label="Enter passcode"
@@ -207,7 +210,7 @@
                 Zero Chill. Full Play Mode.
             </h2>
             <p class="text-charcoal/75 text-sm sm:text-base mt-2.5">
-                Break the seal to unlock the letter, 3 mini-games &amp; one very obvious question
+                Break the seal to read my letter, play 3 mini games and hit the final button
             </p>
         </div>
 
@@ -295,16 +298,19 @@
                         Official Confession
                     </span>
                     <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-midnight leading-tight">
-                        Okay, Yes—It's Obviously You.
+                        Okay Riddhi, no more pretending.
                     </h2>
                     <p>
-                        I tried keeping things casual for about five minutes, and then you existed and ruined my entire composure. <strong class="text-midnight">I really, genuinely like you.</strong>
+                        I literally sat here rewriting this in my head like three times because I kept trying to sound chill, and honestly I failed. You know how I am when I actually like someone. I start teasing more, I check my phone way too often, and suddenly every normal convo feels like the best part of my day.
                     </p>
                     <p>
-                        Every chat turns into a highlight reel, every tease is half-flirt, and at this point even the algorithm knows we're supposed to be together.
+                        Look at that picture on the left for two seconds. You do not even try and you still look unreal. Half the time I am joking around with you and the other half I am just sitting there thinking how did I even get this close to you.
                     </p>
                     <p>
-                        Play the three mini-games below to warm up—or jump straight to the final boss and give me my answer.
+                        I am done with the "just seeing where things go" act. <strong class="text-midnight">I want you. Properly.</strong> I want to be the person who hypes you up when you are tired, laughs at your worst moods, shares food with you, and actually means every word he says.
+                    </p>
+                    <p>
+                        So yeah, go mess around in the three mini games below if you want to stall, or just scroll straight down and give me my answer already.
                     </p>
                 </div>
 
@@ -432,7 +438,7 @@
                     Best Plot Twist Ever ✨
                 </h2>
                 <p class="text-charcoal/85 text-base sm:text-lg max-w-md mx-auto leading-relaxed mb-6">
-                    Knew you'd cave. Screenshot this trophy and send it over—no refunds. 💛
+                    Knew you would cave. Screenshot this trophy and send it over, no refunds. 💛
                 </p>
                 <div class="flex flex-wrap items-center justify-center gap-3">
                     <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blush/80 border border-roseSoft/50 text-midnight text-sm font-semibold">
@@ -454,7 +460,22 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const PASSCODE = '5/11/2009';
+            // Flexible DOB validator: accepts 05 11 2009 in any order, with or without slashes/dashes/spaces
+            function isValidDobPasscode(raw) {
+                const tokens = raw.match(/\d+/g);
+                if (!tokens) return false;
+                const joined = tokens.join('');
+                if (tokens.length === 3) {
+                    const nums = tokens.map(n => String(Number(n))).sort();
+                    const target = ['5', '11', '2009'].sort();
+                    return nums.every((v, i) => v === target[i]);
+                }
+                const compactVariants = [
+                    '5112009', '05112009', '1152009', '11052009',
+                    '2009115', '20091105', '2009511', '20090511'
+                ];
+                return compactVariants.includes(joined);
+            }
 
             // Web Audio API Chime Engine
             let audioCtx = null;
@@ -603,8 +624,7 @@
             // Password gate submit
             lockForm.addEventListener('submit', (e) => {
                 e.preventDefault();
-                const entered = passInput.value.trim();
-                if (entered === PASSCODE) {
+                if (isValidDobPasscode(passInput.value)) {
                     lockError.textContent = '';
                     playChime([523.25, 659.25, 783.99], 0.08, 0.4, 0.055);
                     const r = lockCard.getBoundingClientRect();
@@ -618,7 +638,7 @@
                         requestAnimationFrame(() => envScreen.classList.remove('opacity-0'));
                     }, 350);
                 } else {
-                    lockError.textContent = 'Incorrect passcode.';
+                    lockError.textContent = 'Nope, check my date of birth again.';
                     lockCard.classList.remove('shake-gate');
                     void lockCard.offsetWidth;
                     lockCard.classList.add('shake-gate');
@@ -691,7 +711,7 @@
                     const r = e.currentTarget.getBoundingClientRect();
                     spawnBurst(r.left + r.width / 2, r.top, 24, true);
                 } else {
-                    meterStatus.textContent = meterVal > 60 ? 'Almost there—don’t hold back!' : 'Getting warmer...';
+                    meterStatus.textContent = meterVal > 60 ? 'Almost there, do not hold back!' : 'Getting warmer...';
                 }
             });
 
@@ -717,7 +737,7 @@
                         clearInterval(catchTimer);
                         arena.querySelectorAll('.heart-target').forEach(el => el.remove());
                         placeholder.classList.remove('hidden');
-                        placeholder.textContent = caught >= 5 ? 'Cleared! You caught all 5 ✨' : 'Time up—tap Start Sprint to retry!';
+                        placeholder.textContent = caught >= 5 ? 'Cleared! You caught all 5 ✨' : 'Time up, tap Start Sprint to retry!';
                         return;
                     }
                     const h = document.createElement('button');
@@ -742,8 +762,8 @@
             // Game 3: Spin Verdict
             const verdicts = [
                 '"Verdict: You owe me a dramatic smile right now."',
-                '"Truth: I already told my friends you’re unmatched."',
-                '"Tease: Acting unbothered isn’t fooling anyone."',
+                '"Truth: I already told my friends you are unmatched."',
+                '"Tease: Acting unbothered is not fooling anyone."',
                 '"Bonus Rule: Saying yes makes all future hair jokes illegal."'
             ];
             let sIdx = 0;
